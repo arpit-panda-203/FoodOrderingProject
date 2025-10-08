@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Place Order</button>
+</form>
+
+<h4 class="mt-4">Order Summary</h4>
+{% if cart.items.all %}
+<ul class="list-group">
+  {% for ci in cart.items.all %}
+    <li class="list-group-item d-flex justify-content-between">
+      {{ ci.menu_item.name }} x {{ ci.quantity }}
+      <span>₹{{ ci.subtotal }}</span>
+    </li>
+  {% endfor %}
+</ul>
+<p class="mt-2">Total: ₹{{ cart.total_price }}</p>
+{% endif %}
+{% endblock %}

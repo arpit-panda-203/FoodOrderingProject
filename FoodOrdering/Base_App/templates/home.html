@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<section class="hero text-center">
+  <div class="container">
+    <h1>Welcome to Our Food Ordering App</h1>
+    <p class="lead">Fresh food delivered fast — browse our menu and place your order.</p>
+    <a href="{% url 'menu' %}" class="btn btn-primary btn-lg">View Menu</a>
+  </div>
+</section>
+
+<h3 class="mb-3">Featured Items</h3>
+<div class="row">
+  {% for item in featured %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+      {% if item.image %}
+      <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+      {% else %}
+      <img src="{% static 'images/burger.jpg' %}" class="card-img-top" alt="{{ item.name }}">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ item.name }}</h5>
+        <p class="card-text">{{ item.description|truncatechars:80 }}</p>
+        <p class="fw-bold">₹{{ item.price }}</p>
+        <form method="post" action="{% url 'add_to_cart' item.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1">
+          <button class="btn btn-success">Add to Cart</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

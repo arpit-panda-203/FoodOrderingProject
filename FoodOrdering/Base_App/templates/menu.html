@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block nav_menu %}active{% endblock %}
+
+{% block content %}
+<h2>Menu</h2>
+<div class="row">
+  {% for item in items %}
+  <div class="col-md-4 mb-4">
+    <div class="card">
+      {% if item.image %}
+      <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+      {% else %}
+      <img src="{% static 'images/pizza.jpg' %}" class="card-img-top" alt="{{ item.name }}">
+      {% endif %}
+      <div class="card-body">
+        <h5>{{ item.name }}</h5>
+        <p>{{ item.description|truncatechars:120 }}</p>
+        <p class="fw-bold">₹{{ item.price }}</p>
+        <form method="post" action="{% url 'add_to_cart' item.id %}">
+          {% csrf_token %}
+          <div class="input-group mb-2" style="max-width:140px">
+            <input type="number" name="quantity" value="1" min="1" class="form-control">
+            <button class="btn btn-success">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
